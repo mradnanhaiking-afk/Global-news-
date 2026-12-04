@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GLOBAL NEWS | Admin Control Center</title>
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101827">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/admin.css">
+</head>
+
+<body>
+
+  <!-- ADMIN LOGIN -->
+  <section id="login" class="login-screen">
+
+    <div class="login-card">
+
+      <div class="admin-logo">
+        GLOBAL<span>NEWS</span>
+      </div>
+
+      <div class="login-label">SECURE ADMINISTRATION</div>
+
+      <h1>Welcome Back</h1>
+
+      <p>Sign in to access the newsroom control center.</p>
+
+      <form id="loginForm">
+
+        <label for="email">ADMIN EMAIL</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter admin email"
+          required
+        >
+
+        <label for="password">PASSWORD</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit" id="loginBtn">
+          ACCESS DASHBOARD
+        </button>
+
+      </form>
+
+      <p id="loginMessage" class="message"></p>
+
+      <div class="login-footer">
+        GLOBAL NEWS · AUTHORIZED PERSONNEL ONLY
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboard" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+        GLOBAL<span>NEWS</span>
+        <small>NEWSROOM CMS</small>
+      </div>
+
+      <div class="sidebar-label">MAIN MENU</div>
+
+      <nav class="sidebar-nav">
+
+        <button class="nav-item active" data-section="overview">
+          Overview
+        </button>
+
+        <button class="nav-item" data-section="articles">
+          Publish News
+        </button>
+
+        <button class="nav-item" data-section="videos">
+          Video Manager
+        </button>
+
+        <button class="nav-item" data-section="media">
+          Media Library
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="logoutBtn">LOG OUT</button>
+        <small>GLOBAL NEWS ADMIN PANEL</small>
+      </div>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+      <header class="dashboard-header">
+
+        <div>
+          <span>NEWSROOM / CONTROL CENTER</span>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+        </div>
+
+        <div class="admin-profile">
+          <div class="profile-avatar">GN</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Authorized Admin</small>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="dashboard-section">
+
+        <div class="welcome-card">
+          <span>GLOBAL NEWS MANAGEMENT</span>
+          <h2>Welcome to your newsroom.</h2>
+          <p>Manage your news stories and video reports from one place.</p>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <span>TOTAL ARTICLES</span>
+            <strong id="articleCount">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>PUBLISHED VIDEOS</span>
+            <strong id="videoCount">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>ADMIN STATUS</span>
+            <strong>ACTIVE</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- NEWS PUBLISHING -->
+      <section id="articles" class="dashboard-section" hidden>
+
+        <div class="panel-card">
+
+          <h2>Publish News Article</h2>
+
+          <form id="articleForm">
+
+            <label>Article Headline</label>
+            <input id="articleTitle" type="text"
+              placeholder="Enter headline" required>
+
+            <label>Category</label>
+            <select id="articleCategory" required>
+              <option value="India">India</option>
+              <option value="Politics">Politics</option>
+              <option value="Business">Business</option>
+              <option value="Technology">Technology</option>
+              <option value="Sports">Sports</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="World">World</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="articleDescription"
+              placeholder="Write your news article..." required></textarea>
+
+            <label>Thumbnail URL</label>
+            <input id="articleImage" type="url"
+              placeholder="https://example.com/image.jpg">
+
+            <label class="check-label">
+              <input id="articlePublished" type="checkbox" checked>
+              Publish immediately
+            </label>
+
+            <button type="submit" id="articleSubmit">
+              PUBLISH ARTICLE
+            </button>
+
+          </form>
+
+          <p id="articleStatus" class="message"></p>
+
+        </div>
+
+      </section>
+
+      <!-- VIDEO MANAGER -->
+      <section id="videos" class="dashboard-section" hidden>
+
+        <div class="panel-card">
+
+          <h2>Upload Video News</h2>
+
+          <p class="panel-description">
+            Upload your video reports to the GLOBAL NEWS platform.
+          </p>
+
+          <form id="videoForm">
+
+            <label>Video Title</label>
+            <input id="videoTitle" type="text"
+              placeholder="Enter video title" required>
+
+            <label>Description</label>
+            <textarea id="videoDescription"
+              placeholder="Video description"></textarea>
+
+            <label>Select Video</label>
+
+            <input
+              id="videoFile"
+              type="file"
+              accept="video/mp4,video/webm"
+              required
+            >
+
+            <label class="check-label">
+              <input id="videoPublished" type="checkbox" checked>
+              Publish immediately
+            </label>
+
+            <button type="submit" id="uploadBtn">
+              UPLOAD VIDEO
+            </button>
+
+          </form>
+
+          <p id="status" class="message"></p>
+
+        </div>
+
+      </section>
+
+      <!-- MEDIA LIBRARY -->
+      <section id="media" class="dashboard-section" hidden>
+
+        <div class="panel-card">
+
+          <h2>Media Library</h2>
+
+          <p class="panel-description">
+            Manage uploaded news media and video reports.
+          </p>
+
+          <div id="mediaList">
+            Media library will appear here.
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        © 2026 GLOBAL NEWS · ADMIN CONTROL CENTER
+      </footer>
+
+    </main>
+
+  </section>
+
+  <script type="module" src="/src/admin.js"></script>
+
+</body>
+</html>
