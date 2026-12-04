@@ -1,1 +1,559 @@
+/* =====================================
+   GLOBAL NEWS — PREMIUM DESIGN SYSTEM
+===================================== */
 
+:root {
+  --navy: #101827;
+  --navy-light: #19263a;
+  --red: #e32636;
+  --gold: #d6a84b;
+  --white: #ffffff;
+  --background: #f5f6f8;
+  --text: #182235;
+  --muted: #687386;
+  --border: #e5e7eb;
+
+  --heading: "Playfair Display", serif;
+  --body: "Inter", sans-serif;
+  --brand: "Space Grotesk", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+/* TOP BAR */
+
+.topbar {
+  background: var(--navy);
+  color: #cbd5e1;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.topbar-inner {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* HEADER */
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--brand);
+  font-size: 37px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--navy);
+}
+
+.brand-name span {
+  color: var(--red);
+}
+
+.brand small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header-link {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-link {
+  background: var(--navy);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+  background: var(--navy);
+  color: white;
+}
+
+.nav-inner {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  min-height: 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-inner a {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: .5px;
+  transition: color .2s;
+}
+
+.nav-inner a:hover {
+  color: var(--gold);
+}
+
+/* BREAKING NEWS */
+
+.breaking-bar {
+  background: var(--red);
+  color: white;
+}
+
+.breaking-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 45px;
+  font-size: 12px;
+}
+
+.breaking-inner strong {
+  background: white;
+  color: var(--red);
+  padding: 6px 12px;
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+  padding-top: 40px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .35;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 25px;
+}
+
+.hero-main {
+  background: white;
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 5px 25px #1018270a;
+}
+
+.hero-placeholder {
+  min-height: 330px;
+  background:
+    linear-gradient(135deg, #19263a, #34465f);
+  display: flex;
+  align-items: flex-end;
+  padding: 25px;
+}
+
+.hero-placeholder span {
+  color: white;
+  background: var(--red);
+  padding: 7px 13px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero-content {
+  padding: 27px;
+}
+
+.category-label {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  margin: 12px 0;
+  color: var(--navy);
+}
+
+.hero-content p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 600px;
+}
+
+.article-meta {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* TRENDING */
+
+.hero-sidebar {
+  background: white;
+  padding: 25px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+
+.hero-sidebar h2 {
+  font-family: var(--heading);
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.trend-item {
+  display: flex;
+  gap: 17px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.trend-item:last-child {
+  border: none;
+}
+
+.trend-item > span {
+  font-family: var(--brand);
+  font-size: 23px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.trend-item small {
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.trend-item h3 {
+  font-family: var(--heading);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* NEWS AND VIDEO SECTIONS */
+
+.news-section,
+.video-section {
+  padding-top: 65px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 12px;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-family: var(--heading);
+  font-size: 29px;
+}
+
+.section-title span {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.news-grid,
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-grid article,
+.video-grid article {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.news-grid img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.news-grid h3,
+.video-grid h3 {
+  font-family: var(--heading);
+  font-size: 19px;
+  margin: 12px 0;
+}
+
+/* VIDEO */
+
+.video-section {
+  background: var(--navy);
+  color: white;
+  padding: 35px;
+  border-radius: 8px;
+  margin-top: 65px;
+}
+
+.video-section .section-title {
+  border-color: #344257;
+}
+
+.video-section .section-title h2 {
+  color: white;
+}
+
+.video-grid article {
+  background: var(--navy-light);
+  border-color: #344257;
+}
+
+.video-grid h3 {
+  color: white;
+}
+
+.video-grid p {
+  color: #bdc7d5;
+}
+
+.video-grid video {
+  width: 100%;
+  background: black;
+  border-radius: 5px;
+}
+
+/* ABOUT */
+
+.about-section {
+  margin: 70px 0;
+  padding: 55px 30px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+}
+
+.about-section > span {
+  color: var(--red);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.about-section h2 {
+  font-family: var(--heading);
+  font-size: clamp(27px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+.about-section p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: var(--navy);
+  color: white;
+  padding: 45px 0;
+}
+
+.footer-inner h2 {
+  font-family: var(--brand);
+  font-size: 30px;
+}
+
+.footer-inner h2 span {
+  color: var(--red);
+}
+
+.footer-inner > div:first-child p {
+  color: #9ba9bb;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+  font-size: 12px;
+}
+
+.copyright {
+  color: #94a3b8;
+  font-size: 11px;
+  border-top: 1px solid #344257;
+  padding-top: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .header-inner {
+    min-height: 85px;
+  }
+
+  .brand-name {
+    font-size: 29px;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .header-link {
+    display: none;
+  }
+
+  .admin-link {
+    font-size: 9px;
+    padding: 9px;
+  }
+
+  .nav-inner {
+    gap: 22px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-placeholder {
+    min-height: 220px;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-sidebar {
+    padding: 20px;
+  }
+
+  .news-grid,
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-section {
+    padding: 22px 15px;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+
+  .about-section {
+    padding: 40px 20px;
+  }
+
+  .breaking-inner {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .topbar {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+}
